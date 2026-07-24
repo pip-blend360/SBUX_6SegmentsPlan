@@ -1,0 +1,124 @@
+Table Name,edap_pub_customersales.customer_sales_transaction360_line_item
+,
+Name,Description
+,
+AccountID,Account Identifier
+BankCardTenderInd,An indicator to identify the tender type accepted in a given store is a credit or debit card.
+BusinessDate,"Business Date on which a given transaction occurred, which is defined as from 4:00 AM on a calendar day to :30 minutes past close or 3:45 am the following day for 24 hour stores."
+CardProgramName,
+CashTenderInd,An indicator to identify the tender type accepted in a given store is a cash.
+ChildLineSequenceNumber,"Sequence number of child line item as it appears in tax calculation object node, for correlating to sales order lineItem.derived field. Defaults to '1'"
+CostOfGoodsSoldAmount,"Line item quantity multiplied by the unit cost of creating a product item sold at a given store on a given day. Includes cost of raw materials and labor directly related to creating the product. May be less than zero for certain modifiers that remove a modifier from, or reduce the quantity used in a recipe drink. May be NULL if no cost of goods sold data is available for a given store-day-item."
+CountryISO3Code,
+CurbsideOrderRequestedInd,Identifies that the sales order was submitted via MOP with the pick up option of Curbvside selected
+CurrencyCode,The currency as represented by an ISO standard code.
+CustomerAlternateId,The customer alternate identity presented and captured at the POS scan of QR code (SVC number) to identify the customer if POS cannot receive memberUId from Loyalty platform.
+CustomerID,Customer identifier
+CustomerIdMethodType,Categorizes how the customer intended to identify and interact with Starbucks.
+CustomerOrderChannelName,"The method used by the customer to place the order. The available methods for company owned stores include Café, OTW, Delivery and MOP. Channels for licensed stores may vary."
+CustomerOrderSubChannelName,"The subcategory method used by the customer to place the order. The available methods include Caf?: Bakery, Experience Bar, Main Bar, Mixology Bar and Scoop Bar/Retail. Delivery: Green Apron Delivery. There are no subcategories for OTW and MOP."
+CustomerTransactionInd,Indicator on a transaction that implies that all or a portion of the transaction involved a customer
+DayInFiscalYearNumber,Ordinal number of day within the fiscal year
+DayName,"Day of the week name as in Monday, Tuesday"
+DayPartCode,"Hour < 9 then ""Early Morning: Before 9 AM"" when Hour >= 9 and Hour < 11 then ""Mid-Morning: 9 AM - 11 AM"" when Hour >= 11 and Hour < 14 then ""Lunchtime: 11 AM - 2 PM"" when Hour >= 14 and Hour < 17 then ""Afternoon: 2 PM - 5 PM"" when Hour >= 17 then ""Evening: After 5 PM"""
+DeliveryVendorName,"The vendor that delivered the order, if applicable"
+DerivedCustomerOrderChannelName,The Customer Order Channel Name updated based on the content of the Register Type Description.
+ETLInsertDtm,"Required for all published files and Databricks tables on published files. This is a timestamp type. This column will be used to show what time the data is initially loaded. Will be included in all pipelines. Usually that would be the same day or next day after the Load Date, but not necessarily--especially in backfills and reruns"
+ETLLoadDate,Required for all published files and Databricks tables on published files. This is a date type that is equal to the LoadDate partition of the raw data. Will be included in all pipelines.
+ETLUpdateDtm,"Required for all published files and Databricks tables on published files. This is a timestamp type. This column will be used to represent what time records are updated in the ETL. Will only be included if the data is updated. Initially the same as insert date, but it can change and insert date won't. In Merge patterns the same record could get updated multiple times"
+FinalLineItemPriceAmount,The total price amount based on the quantity purchased per each item on the transaction.
+FirstCardNumber,The numerical string tied to a Starbucks registered payment card - 16 numeric values
+FirstEntryMethodType,Code indicating the method used to enter the?tender. Used to?trigger?tipping.
+FirstPaymentAccountReference,The first PAR (Payment Account Reference: a unique identifier associated with a specific cardholder PAN) associated with a sales order.
+FirstPaymentId,"For Chase, GSIT to map to transactionReferenceKey."
+FirstPaymentInstrumentID,"Required for digital payment only (e.g. payment processing via Payment Hub) unless either platform is offline, then it is null. The Starbucks cross-platform identifier for a Payment Instrument associated with a customer Starbucks Account. For digital open loop payment, the value will be returned in the payment redemption response from the payment processor. Pending Payment Hub confirmation on whether this value can be added to the Payment redemption response."
+FirstPaymentToken,"First token list; a unique value representing a physical credit card used to tender. Currently, the payment token and card holder name are delivered to analytics only through the Post Payment Card Profile. For Simphony POS, this is the Chase Payment Tech high-value token (HVT)-derived low-value token for an Open Loop Payment Instrument. For digital credit card payment processed by Simphony POS or UCP-Commerce, refer to paymentInstrumentId. See [Payment Card Profile for reference]"
+FirstTenderId,"Nullable. Alphanumeric string. A unique identifier generated by the order processor (e.g. POS, UCP-C) for the each tender/payment authorization transaction and used to track messages between the order processor and payment authorization system (e.g. ValueLink, PaymentHub). Also used to correlate the distinct tender lines with tender specific accrual events. Does not correspond to user?s card Id or payment Id. In Design Required for POS and UCP-C and will utilize the same algorithm to generate unique tenderId value for Starbucks cross-platform association of sales transaction payments to payment transactions. pending decision on approach for SVC and non-SVC."
+FirstTenderType,The first tender used within a sales transaction
+FiscalPeriodInYearNumber,The ordinal position of a period within the fiscal calendar year.
+FiscalPeriodSID,"The date of the first day of a fiscal calendar year in SId (searchable identifier) year month day format, acting as an SId for the entire fiscal year."
+FiscalQuarterInYearNumber,Ordinal position of a quarter in the fiscal calendar.
+FiscalQuarterSID,"The date of the first day of the current fiscal calendar quarter in SID (searchable date) year month day format, acting as an SID for the entire fiscal quarter."
+FiscalWeekBeginDate,The date of the first day of the week in the fiscal calendar in day month year format.
+FiscalWeekEndDate,The date of the last day of the week in the fiscal calendar in day month year format.
+FiscalWeekInYearNumber,The ordinal position of a week within the fiscal calendar year.
+FiscalYearNumber,The number which corresponds to Fiscal Year according to the Starbucks Fiscal Calendar.
+GrossMarginAmount,The gross profit dollar amount. Calculated as Net Discounted Sales Amount - CostOfGoodsSoldAmount. May be NULL if no cost of goods sold data is available for a given store-day-item.
+GuestCheckoutInd,
+GuestEmailId,
+GuestID,
+HolidayInd,Indicates whether there is a holiday this day (specific holiday will be in holiday table)
+HolidayName,Name describing the primary holiday ocurring on the indicated day
+IsLoyaltyMemberInd,Is loyalty customer Indicator
+ItemId,Unique identifier for a made item. Legacy_item_profile
+ItemQuantity,The gross count or amount of items in basket
+ItemSaleDiscountAmount1,Total amount by which an Item Sale Amount is reduced as defined by a Starbucks Discount Code applied.
+ItemSaleDiscountAmount2,Total amount by which an Item Sale Amount is reduced as defined by a Starbucks Discount Code applied.
+JDADescription,"The JDA Description is a required attribute for all Items set up in PIM. This is the only item description that flows to many down-stream systems, so it is vital that it be clear and easily understood."
+LineItemType,At the line item level this type will indicate if a line item is a Refund or No Tax.
+LineSequenceNumber,"Sequence number of line item as it appears in tax calculation object node, for correlating to sales order lineItem."
+LocalDateSId,Local date represented as a number used for lookups to date attributes.
+LocalTimeSId,Local time represented as a number used for lookups to time attributes.
+LoyaltyProgramName,The Starbucks loyalty program name based on CA and US
+MerchantId,"The 11-digit identifier for the merchant who owns the store where the retail sales order was processed. For Starbucks Simphony stores, this value will be NULL. The loyalty system will populate with a dummy value which will indicate a Starbucks Simphony company owned store."
+ModifierInLineItemCount,The number of modifiers applied to this parent item.
+NetDiscountedSalesRevenueAmount,The sale amount removing line item discounts and taxes
+OLMobileAppScanInd,An indicator is a registered credit card was scanned at the POS
+OtherTenderTypeInd,"An indicator to identify the tender type accepted in a given store is form of payment other than cash, credit/debit or SVC."
+PaidModifierInLineItemCount,The number of paid modifiers applied to this parent item.
+ParentItemId,Unique identifier for a made?item that has been modified.? This is not the modifier but what has been modified.
+PartnerBenefitItemCode,"A code identifying the type of partner benefit (Shift Benefit Food - F, Shift Beverage Beverage - B or Partner Coffe Markout - C) applied to an item."
+PartnerBenefitItemInd,"Indicator that item is a Partner Shift Benefit Food, Shift Benefit Beverage and/or Coffee Markout item."
+PartnerBenefitItemType,"The name of the type of partner benefit (Shift Benefit - Food, Shift Benefit - Beverage or Partner Coffee Markout) associated with the Discount Code to easily identify a Partner Benefit being applied to an item."
+PartnerBenefitTransactionInd,Identify transactions where all line PARENT items are part of a?partner?benefit. All Items are Partner Benefit Item - PartnerBenefitItemInd = 1; Not all Items are Partner Benefits?Items - PartnerBenefitItemInd = 0 Child Items are not considered when determining if transaction is a Partner Benefit Transaction.?
+PartnerItemSaleDiscountAmount1,Total amount by which an Item Sale Amount is reduced as defined by a Starbucks Discount Code applied.
+PartnerPOSDiscountCode1,Numeric code identifying the discount. Also used to support localizing discount descriptions.
+PartnerPOSDiscountName1,"The description of the discount that was applied, for example 'Partner Discount'"
+PaymentAccountReferenceList,The list of PARs (Payment Account Reference: a unique identifier associated with a specific cardholder PAN) associated with a sales order.
+PaymentTokenList,"Array of all tokens used; a unique value representing a physical credit card used to tender. Currently, the payment token and card holder name are delivered to analytics only through the Post Payment Card Profile. For Simphony POS, this is the Chase Payment Tech high-value token (HVT)-derived low-value token for an Open Loop Payment Instrument. For digital credit card payment processed by Simphony POS or UCP-Commerce, refer to paymentInstrumentId. See [Payment Card Profile for reference]"
+POSDiscountCode1,Numeric code identifying the discount. Also used to support localizing discount descriptions.
+POSDiscountCode2,Numeric code identifying the discount. Also used to support localizing discount descriptions.
+POSDiscountName1,"The description of the discount that was applied, for example 'MSR FREE REFILL'."
+POSDiscountName2,"The description of the discount that was applied, for example 'MSR FREE REFILL'."
+POSTransactionId,"Creates a unique indentifier with the ""BusinessDate"" ""StoreNumber"" ""ReceiptNumber"" ""RegisterNumber"""
+PreparationModifier,"derived field Defaults to 'Null"" value on Child Line Item Nullable. If present, the childLineItem SKU represents either a temperature modifier of a special prep modifier. In the event a temperature modifier is specified, the value property passes in an Numericeger that represents the amount in degrees. There is no indication as to whether it is Celsius or Fahrenheit. In the event a special prep modifier is specified, the value property passes in a Alphanumeric that represents the text keyed in by the barista."
+PreparationType,Code identifying whether the customer specified eat in or take-out / takeaway. See Expected Values.
+PriceOverrideDescription,"If present, used to describe why the price was overridden for the specified transaction. Description will be localized if available. (per?https://docs.starbucks.net/display/EAC2/Create+Retail+Order)"
+PriceOverrideInd,Indicates when an amount is manually entered (instead of POS price) based on the quantity purchased per each item on the transaction.
+ProducerId,"Identifies the system that generated the transaction. POS, UCPC, Uber Or Unique identifier assigned to the producer by the API administrator. (ei. UCPC, POS, UberEats, licenseePOS)"
+ProductTypeName,"Category of item ie food, beverage, Modifier"
+ReceiptNumber,"A 6-digit encoded number based on registerNumber and checkNumber that is unique per store per day. When printed on a physical customer receipt, this value is combined with store number and register number in order to identify the unique transaction for the purposes of customer care."
+RedemptionTransactionId1,"Contains the transactionId value that exists in the Redeem by Card and Redeem Multitier Redemption payloads, and will be included in each lineItem discount node when a UCPR validated discount exists. This will allow EDAP to tie a redemption request to UCP-R back to a sales transaction. ( per https://docs.starbucks.net/display/EAC2/Create+Retail+Order)"
+RedemptionTransactionId2,"Contains the transactionId value that exists in the Redeem by Card and Redeem Multitier Redemption payloads, and will be included in each lineItem discount node when a UCPR validated discount exists. This will allow EDAP to tie a redemption request to UCP-R back to a sales transaction. ( per https://docs.starbucks.net/display/EAC2/Create+Retail+Order)"
+RegionDescription,Starbucks defined region where transaction occurred
+RegisterNumber,The unique identifier for the POS terminal within the store which created the request. A 2-digit numeric value with padded zero (licensed stores are an exception).
+RegisterTypeAssignmentCode,Code that represents type of register
+RegisterTypeDescription,"A description of the in-store POS register type. Possible values include?'Drive Thru',??'Expeditor',? 'Hand Held' and??'Cafe'"
+RevenueItemInd,Indicator if the item is revenue generating.
+SalesDiscountAmount,Sum of all discount amounts within a non-voided customer transaction
+SalesOriginCode,Code used to identify the origin of the sales transaction
+SalesOriginExperience,
+SalesRevenueAmount,Total amount of revenue sales for a non voided customer transaction
+SalesTransactionId,"Used to uniquely identify the retail?sales transaction. For?transactions?that?return?a closed?sales order, the salesTransactionId and salesOrderId will be the same."
+SalesTransactionLocalDateTime,The?date?and?time?that a unique instance of a?sales transaction?finishes in the?POS represented as the local time of the store.
+SalesTransactionUTCDate,Same date imbedded in SalesTransactionUTCDateTime.
+SalesTransactionUTCDateTime,"Raw SalesTransactionDateTime?in a different format. Timestamp in UTC with offset of 0000, format yyyy-MM-ddTHH:MM:SS.fffTZD(time zone designator (Z or +hh:mm or -hh:mm))"
+SourceSalesTransactionId,"Used to uniquely identify a retail sales order transaction in the source system from where the order was submitted (i.e. MOP or licensee store). This value will be empty for company-owned caf? or drive-thru order. For Order Fulfillment delivery transactions, it is the orderId of the Order Fulfillment request."
+StarbucksProgramCode,A code for the Starbucks program that the Customer transaction is associated.?
+StarRewardDiscountInd,"Indicates whether the discount is a star redemption rather than other discount type. This would simplify query logic since we often only want to look at star redemptions, not other discounts"
+StoreBrandCode,Code identifying the Starbucks brand of the store where the retail sales order was processed.
+StoreCountryCode,The 2 or 3-character ISO country code of the country where the retail sales order was processed.
+StoreNumber,Unique identifier for a store location.
+StorePostalCode,Postal code of store where transaction occurred
+SVCMobileAppScanInd,An indicator that a Global Tpay indicator was received for the transaction
+SVCTenderInd,An indicator to identify the tender type accepted in a given store is a Starbucks Store Valued card.
+TenderTypeNameList,"Array of tender type names used, A tender type is any form of payment that is accepted in a given store. Tender types include currencies, scrip, and electronic bank transactions such as credit and debit cards. All tender types are defined within Simphony (defined in ?Tender/Media? module). Of all the tender types used in a given store, only some of those tender types will be counted and tracked through cash management."
+TipAmount,Amount of tip given by a customer
+TipIndicator,Indicates the item is a tip.
+TotalItemDiscountAmount,The sum value of all discounts applied to a line item in a retail sales transaction. Sum the Item Sale Discount Amounts applied to the transaction and create a new column in POSItemDetail named Total ltem Sale Discount Amount. ?
+TranMemberUId,Derived field using the memberUId returned from the loyalty system when the Starbucks card number was verified. First non-null memberUID on?tender?for each?transaction.
+UnitsInOrderCount,The number of units in each sales transaction
+UnpaidModifierInLineItemCount,The number of unpaid modifiers applied to this parent item.
+VoidFlag,Basket-level resource indicating transactions or Item has been voided. This resource can be used to anti-join against other Pos_Header resources to eliminate those transactions which were voided.
+WeekdayInd,"Indicator of weekdays (M, T, W, Th, F)"
+ZeroBalanceInd,"The transaction is a zero balance, it is a fully discounted transaction"

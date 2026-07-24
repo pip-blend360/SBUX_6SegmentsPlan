@@ -1,0 +1,271 @@
+Table Name,edap_pub_customer.customer360_behavior_snapshot_restricted
+,
+Name,Description
+,
+AccountID,Unique customer identifier
+AffiliateEmailPermissionDate,The date the Affialiate email preferences last updated
+AffliateEmailOptInInd,Affialiate email preferences opt in status
+AllChannelsAHCUnitsPurchasedLast180DaysCount,Number of At Home Coffee units purchased through Retail channels in the past 180 days.
+AllChannelsAHCUnitsPurchasedLast90DaysCount,Number of At Home Coffee units purchased through Retail channels in the past 90 days.
+AllChannelsAHCValueFlag,"Describes customer engagement with At Home Coffee products over the past 180 days, represented as a ""High, Medium, Low"" value. 5 or more units is considered High, 2 to 4 units is Medium, 1 unit is Low. Zero units in 180 days, but more than zero returns an X for Lapsed, or N for no units."
+AllChannelsAHCValueFlagNew,"Describes customer engagement with At Home Coffee products over the past 180 days, represented as a ""High, Medium, Low"" value. Results can be; HA, HP, MA, MP, LA, LP, SA, SP, X, or N"
+CPGChannelAHCUnitsPurchasedLast180DaysCount,Total number of At Home Coffee units purchased through the Consumer Packaged Goods channel during the past 180 days
+CPGChannelAHCUnitsPurchasedLast365DaysCount,Total number of At Home Coffee units purchased through the Consumer Packaged Goods channel during the past 365 days
+CPGChannelAHCUnitsPurchasedLast90DaysCount,Total number of At Home Coffee units purchased through the Consumer Packaged Goods channel during the past 90 days
+CPGChannelAHCUnitsPurchasedLast90DaysFlag,"Indicator which returns a 1 in cases where a customer has made 1 or more purchases of At Home Coffee products through the Consumer Packaged Goods channel, else returns a 0"
+CPGChannelAHCValueFlag,"Describes customer engagement with At Home Coffee products through the Consumer Packaged Goods channel over the past 180 days, represented as a ""High, Medium, Low"" value. 5 or more units is considered High, 2 to 4 units is Medium, 1 unit is Low. Zero units in 180 days, but more than zero returns an X for Lapsed, or N for no units."
+CPGChannelAHCValueFlagNew,"Describes customer engagement with At Home Coffee products through the Consumer Packaged Goods channel over the past 180 days, represented as a ""High, Medium, Low"" value. Results can be; HA, HP, MA, MP, LA, LP, SA, SP, X, or N"
+CustomerAccountCreateDate,The date a customer creates their account or registered a card
+CustomerAddressPermissionOptInInd,Permission selected by the customer for receiving marketing/communication via physical mail
+CustomerAutoReloadEverUsedInd,Idetifies he customer that has ever used auto reload to load money on an SVC
+CustomerAutoReloadEverUsedIndDateChange,The date the customers ever auto reload SVC indicator changed from never auto reloaded to has auto reloaded
+CustomerAverageAccruableTicketAmountLast91Days,Total accruable amount for the last 91 days divided by the total transactions in the last 91 days to get an average ticket amount including all tenders both LS and POS
+CustomerAverageMonthlyAccruableSpendAmountLast365Days,Total accruable amount in the last 365 days divided by 12 for average monthly spend including all tenders both LS and POS
+CustomerAverageMonthlyAccruableTransactionFrequencyLast365Days,Total number of accruable transactions in the last 365 days divided by 12 for average monthly frequency including all tenders both LS and POS
+CustomerAverageSingleBeverageTicketLast365Days,The total single beverage spend over total number of single beverages purchased in the last 365 days
+CustomerAverageSVCBaseTicketLast91Days,Total base currency amount for the last 91 days divided by the total transactions in the last 91 days to get an average base ticket amount including both LS and POS
+CustomerAverageSVCBaseWeekendTicketLast91Days,Total base currency amount for the last 91 days divided by the total transactions in the last 91 days looking at only Saturdays and Sundays to get an average base weekend ticket amount including both LS and POS
+CustomerAverageSVCMonthlySpendLast365Days,Total reporting amount in the last 365 days divided by 12 for average monthly SVC spend including both LS and POS
+CustomerAverageSVCMonthlyTransactionFrequencyLast365Days,Total number of transactions in the last 365 days divided by 12 for average monthly SVC frequency including both LS and POS
+CustomerAverageSVCReportAmountTicketLast91Days,Total report amount for the last 91 days divided by the total transactions in the last 91 days to get an average base ticket amount including both LS and POS
+CustomerAverageSVCReportAmountWeekendTicketLast91Days,Total report amount for the last 91 days divided by the total transactions in the last 91 days looking at only Saturdays and Sundays to get an average base weekend ticket amount including both LS and POS
+CustomerAverageTransactionFrequencyTenureAfter11AMLast8Weeks,The average weekly count of customer transactions on or after 11am (local transaction time) in the last 8 weeks (56 days). Updated daily using the last 56 days.
+CustomerAverageTransactionFrequencyTenureAfter2PMLast8Weeks,The average weekly count of customer transactions after 2pm (local transaction time) in the last 8 weeks (56 days). Updated daily using the last 56 days.
+CustomerAverageTransactionFrequencyTenureBefore11AMLast8Weeks,The average weekly count of customer transactions before 11am (local transaction time) in the last 8 weeks (56 days). Updated daily using the last 56 days.
+CustomerAverageTransactionFrequencyTenureFriSatSunLast8Weeks,"The average weekend (Fri, Sat, Sun) count of customer transactions in the last 8 weeks (56 days). Updated daily using the last 56 days."
+CustomerAverageTransactionFrequencyTenureFriSatSunLast8WeeksSegment,"Customer total weekend (Fri, Sat, Sun) transaction frequency and tenure last 8 weeks segment is bucketed into the following segments: NA, [0, 0.5], (0.5, 1], (1, 2], (2, 4], (4, ). Updated daily."
+CustomerAverageTransactionFrequencyTenureWeekendLast8Weeks,"The average 2 day weekend (Sat, Sun) count of customer transactions in the last 8 weeks (56 days). Updated daily using the last 56 days."
+CustomerAverageTransactionFrequencyTenureWeekendLast8WeeksSegment,"Customer total weekend (Sat, Sun) transaction frequency and tenure last 8 weeks segment is bucketed into the following segments: NA, [0, 0.5], (0.5, 1], (1, 2], (2, 4], (4, ). Updated daily."
+CustomerAverageWeekendAccruableTicketAmountLast91Days,Total accruable amount for the last 91 days divided by the total transactions in the last 91 days looking at only Saturdays and Sundays to get an average weekend ticket amount including all tenders both LS and POS
+CustomerAverageWeeklyAccruableTransactionFrequencyLast4Weeks,Total number of accruable transactions in the last 28 days including all tenders both LS and POS
+CustomerAverageWeeklyCOLSTransactionSpendTenureFriSatSunLast8Weeks,The average weekly POS transaction spend over the last 8 weeks. Customers who have tenure less than 60 days uses the weekly average based on the number of days they have been a member.
+CustomerAverageWeeklyCOLSTransactionSpendTenureLast8Weeks,The average weekly POS transaction spend over the last 8 weeks. Customers who have tenure less than 60 days uses the weekly average based on the number of days they have been a member.
+CustomerAverageWeeklyCOTransactionSpendTenureFriSatSunLast8Weeks,The average weekly company owned transaction spend over the last 8 weeks. Customers who have tenure less than 60 days uses the weekly average based on the number of days they have been a member.
+CustomerAverageWeeklyCOTransactionSpendTenureLast8Weeks,The average weekly company owned transaction spend over the last 8 weeks. Customers who have tenure less than 60 days uses the weekly average based on the number of days they have been a member.
+CustomerAverageWeeklyMOPTransactionCount,The average weekly number of MOP transactions in the last 91 days
+CustomerBillingAddressCountryCode,The country code identified by the billing address
+CustomerBillingAddressLine1,First line of billing address
+CustomerBillingAddressLine2,Second line of billing address
+CustomerBillingAddressLine3,Third line of billing address
+CustomerBillingAddressUpdateDate,The date the customer last updated their billing address
+CustomerBillingCity,City of billing address
+CustomerBillingCountrySubDivision,State or province of billing
+CustomerBillingPostalCode,Zip code or postal code of billing
+CustomerBirthDay,Account holder's day of birth
+CustomerBirthMonth,Account holder's month of birth
+CustomerBulkSentEmailActivityDate,The most recent date a customer received an email
+CustomerCultureCode,Concatenation of country code and language code. This is a combination alue generated by the digital property a customer in on or a selected value by the customer when calling the CCC
+CustomerEmailActiveFlag,Opened or Clicked in the last 365 days
+CustomerEmailAddress,Customer email address
+CustomerEmailClickActivityDate,The most recent date a customer clicked an email
+CustomerEmailEverBounceFlag,If a customer ever bounced
+CustomerEmailOpenActivityDate,The most recent date a customer opened an email
+CustomerEventSentEmailActivityDate,"The most recent date a customer received an email, outside the normal email process (manual list pull)"
+CustomerFirstConfirmedOptInEmailSentDate,The first date a customer received an email in the COI series.   
+CustomerFirstName,Account holder's registration first name
+CustomerFirstPOSMOPTransactionDate,The first time a customer used MOP to complete a sales transaction
+CustomerFirstPOSSalesTransactionDate,"The date of the first sales transaction a customer has made at the POS, does not contain redemption only transactions must be >$0"
+CustomerFirstRegisteredNonSVCPOSSalesTransactionDate,"The date of the first SVC Registered payment sales transaction a customer has made at the POS, does not contain redemption only transactions must be >$0"
+CustomerFirstSVCPOSSalesTransactionDate,"The date of the first SVC sales transaction a customer has made at the POS, does not contain redemption only transactions must be >$0"
+CustomerFirstSVCSalesTransactionEverDate,The date a customer first transacted using their SVC in either LS or POS
+CustomerFirstUnregisteredNonSVCPOSSalesTransactionDate,"The date of the first Non SVC Unregistered payment sales transaction a customer has made at the POS, does not contain redemption only transactions must be >$0"
+CustomerFirstUsedWifiDate,The first date you signed up for wifi
+CustomerFoodAttachedCountLast365Days,The number of times a customer has attached a food item with a single beverage in a transaction in the last 365 days
+CustomerHasAccountInd,The customer has created an account and has been assigned an accountID
+CustomerHasUsedWifiInd,Indicates whether a customer has used wifi in our stores
+CustomerId,Customer Identifier
+CustomerIsInPuertoRicoInd,Represents a customer that lives in Puerto Rico based on the registeration address
+CustomerIsInQuebecInd,Represents a customer that lives in Quebec based on the registeration address
+CustomerIsProspectInd,"Shows whether a customer is a prospect, does not have an account ID"
+CustomerLastAccruableSalesTransactionDate,The date the customer Last made a transaction in either LS or POS stores
+CustomerLastConfirmedOptInEmailClickCTADate,"The most recent date a customer clicked on the COI series, this will identify customers who clicked the CTA only (call to action). "
+CustomerLastConfirmedOptInEmailOpenDate,The most recent date a customer opened an email for the COI series.
+CustomerLastConfirmedOptInEmailSentDate,The most recent date a customer received an email in the COI series.   
+CustomerLastEmailBounceDate,The most recent time a customer bounced
+CustomerLastKnownSVCBalanceUpdateDate,The date the Last known SVC balance for the customer was changed due to a reload or purchase
+CustomerLastMobileTransactionDate,The last time a customer used their mobile phone to complete a sales transaction in the last 365 days
+CustomerLastMOPCOLSTransactionDate,The average weekly POS transaction spend over the last 8 weeks. Customers who have tenure less than 60 days uses the weekly average based on the number of days they have been a member.
+CustomerLastMOPTransactionDate,The last time a customer used MOP to complete a sales transaction in the last 365 days
+CustomerLastName,Account holder's registration last name
+CustomerLastRegisteredNonSVCPOSSalesTransactionDate,"The date of the most recent SVC Registered payment sales transaction a customer has made at the POS, does not contain redemption only transactions must be >$0"
+CustomerLastSVCAutoReloadDate,The date the customer Last made auto reload using their SVC
+CustomerLastSVCManualReloadDate,The date the customer Last made a manual reload using their SVC
+CustomerLastSVCReloadDate,The date the customer last made any kind of reload using their SVC
+CustomerLastSVCTransactionDate,The date the customer Last made a transactioning using their SVC in either LS or POS stores
+CustomerLastUnregisteredNonSVCPOSSalesTransactionDate,"The date of the most recent Non SVC Unregistered payment sales transaction a customer has made at the POS, does not contain redemption only transactions must be >$0"
+CustomerLicenseeSVCTransactionCountLast365Days,The total number of LS only transactions a customer has made in the 365 days
+CustomerLinkedPartnershipName,List of a customers current linked partnership names.
+CustomerManualSVCReloadEverUsedInd,Identifies if the customer has ever manually reloaded an SVC
+CustomerManualSVCReloadEverUsedIndDateChange,The date the customers ever manual SVC reload indicator changed from never reloaded to has manually reloaded
+CustomerMobilePhoneNumber,Phone number directly associated with the address
+CustomerMobilePhoneNumberExtension,Phone number extension directly associated with the phone number on the address
+CustomerMOPLapsedDurationDays,How many days it has been since the customer last completed an MOP transaction.
+CustomerMOPTransactionCount,Count of how many MOP transactions a customer as made over the last 5 years. Updated daily.
+CustomerMOPTransactionSegment,Customer MOP transaction history buckets. Click HERE for more Attribute detail.
+CustomerMultiBeverageTransactionsPercentage,The percent of all transactions in the past 365 days that have more than one beverage
+CustomerPOSTransactionSegment,Customer POS transaction history buckets. Click HERE for more Attribute detail.
+CustomerPrimaryStoreNumber,The store the a customer goes to most frequently in the last 365 days
+CustomerPrimaryStoreNumberLast91Days,The store a customer goes to most frequently in the last 91 days
+CustomerPrimaryStorePostalCode,The postal code of the store a customer goes to most frequently in the last 365 days
+CustomerPrimaryStorePostalCodeLast91Days,The postal code of the store a customer goes to most frequently in the last 91 days
+CustomerPrimaryStoreSpendAmountLast91Days,The total amount a customer spends in the store they frequent the most over the last 91 days
+CustomerPrimarySVCAutoReloadAmount,The set monetary amount that the primary stored value card will reload onto the card when the reload trigger is initiated.
+CustomerPrimarySVCAutoReloadAmountEffectiveDate,"Date the current, enabled auto reload amount was estabished for the Primary Stored Value Card."
+CustomerPrimarySVCAutoReloadInd,Indicates if automatic reload is enabled for the primary stored value card for a customer account.
+CustomerPrimarySVCNumber,Stored Value Card Number of the Primary card registered for a customer account.
+CustomerPrimarySVCRegistrationEffectiveDate,Date the Primary Stored Value Card was registered as the Primary card for a customer account.
+CustomerRegisteredPaymentInstrumentInd,Identifies a customer that has a registered payment instrument
+CustomerRegistrationAddressCountryCode,The country code identified by the registration address
+CustomerRegistrationAddressLine1,First line of registration address
+CustomerRegistrationAddressLine2,Second line of registration address
+CustomerRegistrationAddressLine3,Third line of registration address
+CustomerRegistrationAddressUpdateDate,The date the customer last updated their registration address
+CustomerRegistrationCity,City of registration address
+CustomerRegistrationCountrySubDivision,State or province of registration
+CustomerRegistrationPostalCode,Zip code or postal code of registration
+CustomerRegistrationSourceName,The customers source of account registration
+CustomerReportedUSDTotalAccruableSpendAmountLast30Days,Total accruable amount a customer spent in the last 30 days including all tenders both LS and POS converted to USD
+CustomerReportedUSDTotalAccruableSpendAmountLast365Days,Total accruable amount a customer spent in the last 365 days including all tenders both LS and POS converted to USD
+CustomerReportedUSDTotalAccruableSpendAmountLast40Days,Total accruable amount a customer spent in the last 40 days including all tenders both LS and POS converted to USD
+CustomerSecondaryStoreNumber,The store the customer goes to second most frequently in the last 365 days
+CustomerSecondaryStorePostalCode,The postal code of the store a customer goes to second most frequently in the last 365 days
+CustomerSingleBeverageFoodAttachedTransactionPercentage,The percent of single beverage transactions that contained a food item in the last 365 days
+CustomerSingleBeverageTransactionCountLast365Days,The number of single beverage transactions a customer purchased in the last 365 days
+CustomerSingleBeverageTransactionSpend365Days,The total POS spend on single beverages in the last 365 days
+CustomerStarEarnedRedeemed90DaySegment,Customer Star earned or redeemed 90 day history buckets. Click HERE for more Attribute detail.
+CustomerStarEarnedRedeemedSegment,Customer Star earned or redeemed history buckets. Click HERE for more Attribute detail.
+CustomerStoreVisitCountLast91Days,The count of the total number of stores a customer visits in the last 91 days
+CustomerSubmarket,The country code of website or mobile app that the customer registered on
+CustomerSVCLastKnownBalanceAmount,The most recent balance known for a customer on all their SVC combined
+CustomerSVCLastKnownBalanceCurrencyCode,The currency of the last known aggregated SVC balance
+CustomerSVCReloadEverUsedInd,Identifies if the customer has ever reloaded an SVC not dependent on the type of reload
+CustomerSVCReloadEverUsedIndDateChange,The date the customers ever reloaded an SVC indicator changed from never reloaded to has manually reloaded
+CustomerSVCReloadsLifetimeToDate,The total number of times a customer has made any kinds of reload on a SVC lifetime to date count
+CustomerSVCTransactionFrequencyLast30Days,Total number of transaction in the last 30 days including both LS and POS
+CustomerSVCTransactionFrequencyLast4Weeks,Total number of transaction in the last 28 days including both LS and POS divided by 4 to get a weekly average
+CustomerSVCTransactionFrequencyLast56Days,Total number of transaction in the last 56 days including both LS and POS divided by 4 to get a weekly average
+CustomerTotalAccruableSpendAmountLast30Days,Total accruable amount a customer spent in the last 30 days including all tenders both LS and POS
+CustomerTotalAccruableSpendAmountLast365Days,Total accruable amount a customer spent in the last 365 days including all tenders both LS and POS
+CustomerTotalAccruableSpendAmountLast40Days,Total accruable amount a customer spent in the last 40 days including all tenders both LS and POS
+CustomerTotalAccruableTransactionFrequencyLast30Days,Total number of accruable transactions in the last 30 days including all tenders both LS and POS
+CustomerTotalAccruableTransactionFrequencyLast56Days,Total number of accruable transactions in the last 56 days including all tenders both LS and POS
+CustomerTotalPOSSpendLast30Days,The total POS spend in the last 30 days
+CustomerTotalPOSSpendLast40Days,The total POS spend in the last 40 days
+CustomerTotalSVCBaseSpendLast30Days,Total base amount a customer spent in the last 30 days on SVC including both LS and POS
+CustomerTotalSVCBaseSpendLast365Days,Total base amount a customer spent in the last 365 days on SVC including both LS and POS
+CustomerTotalSVCBaseSpendLast40Days,Total base amount a customer spent in the last 40 days on SVC including both LS and POS
+CustomerTotalSVCReportAmountLast30Days,Total report amount a customer spent in the last 30 days on SVC including both LS and POS
+CustomerTotalSVCReportAmountLast365Days,Total report amount a customer spent in the last 365 days on SVC including both LS and POS
+CustomerTotalSVCReportAmountLast40Days,Total report amount a customer spent in the last 40 days on SVC including both LS and POS
+CustomerTransactionFrequencyTenureAMPMDomLast8WeeksInd,"Determines which daypart (before of after 12:00 PM, local transaction time) a customer typically visited over the last 8 week period. Updated daily using the last 56 days."
+CustomerTransactionFrequencyTenureLast4WeeksSegment,Customer average weekly POS and LS Transaction Frequency based on the customers tenure Last 4 Weeks segment
+CustomerTransactionFrequencyTenureLast4WeeksSegmentBuckets,Customer average weekly POS and LS Transaction Frequency based on the customers tenure Last 4 Weeks segment buckets
+CustomerTransactionFrequencyTenureLast8WeeksSegment,The average weekly POS and LS transactions over the last 8 weeks. Customers who have tenure less than 60 days uses the weekly average based on the number of days they have been a member.
+CustomerTransactionFrequencyTenureLast8WeeksSegmentBuckets,"Customer Total Transaction Frequency and tenure Last 8 Weeks Segment is bucketed in to the following segments: [0, 0.5], (0.5, 1], (1, 2], (2, 4], (4, )"
+CustomerTransactionPOSFrequencyLast30Days,The count of customer POS transations in the last 30 days
+CustomerTransactionPOSFrequencyLast4Weeks,The average weekly count of customer POS transations in the last 4 weeks (28 days)
+CustomerTransactionPOSFrequencyLast8Weeks,The average weekly count of customer POS transations in the last 8 weeks (56 days)
+CustomerTransactionRegisteredNonSVCPOSFrequencyLast8Weeks,"The total count of Registerd NonSVC only customer POS transactions in the last 8 weeks or 56 days, does not contain redemption only transactions must be >$0"
+CustomerTransactionSVCPOSFrequencyLast8Weeks,"The total count of SVC only customer POS transactions in the last 8 weeks or 56 days, does not contain redemption only transactions must be >$0"
+CustomerTransactionUnregisteredNonSVCPOSFrequencyLast8Weeks,"The total count of Unregisterd NonSVC only customer POS transactions in the last 8 weeks or 56 days, does not contain redemption only transactions must be >$0"
+CustomerWeekdayPrimaryStoreNumberLast91Days,The store a customer goes to most frequently on the weekdays in the last 91 days
+CustomerWeekdayPrimaryStorePostalCodeLast91Days,The postal code of the store a customer goes to most frequently onday the weekdays in the last 91 days
+CustomerWeekdayPrimaryStoreSpendAmountLast91Days,The total amount a customer spends in the store they frequent the most on the weekdays over the last 91 days
+CustomerWeekendPrimaryStoreNumberLast91Days,The store a customer goes to most frequently on the weekends in the last 91 days
+CustomerWeekendPrimaryStorePostalCodeLast91Days,The postal code of the store a customer goes to most frequently onday the weekends in the last 91 days
+CustomerWeekendPrimaryStoreSpendAmountLast91Days,The total amount a customer spends in the store they frequent the most on the weekends over the last 91 days
+DerivedAffectedMarket,"A single value which represents the market of the customer, and determines how Starbucks will treat the customer's record whenever there are requirements specific to a given market, country or region."
+DeviceConfigurationTimeZone,Time zone the customer's device is configured for.
+DeviceLanguageCode,The language the customer's device is configured for. Mostly used to determine if a Canadian customer would prefer messages in French.
+DeviceMACAddress,The most recent Device MAC Address assocaited to the accountID
+DevicePushNotificationOptInInd,An indicator that tells us if the customer has opted in to receive push notifications on their device.
+EmailAssociatedAsProspectDate,"Date a customer became a prospect, customer disassociates an email address from account a new prospect date will occur"
+ETLInsertDtm,"This is a timestamp type. This column will be used to show what time the data is initially loaded. Will be included in all pipelines. Usually that would be the same day or next day after the Load Date, but not necessarily--especially in backfills and reruns"
+ETLLoaddate,This is a date type that is equal to the LoadDate partition of the raw data. Will be included in all pipelines.
+EverMOPInd,Customer has ever made and Mobile Order and Pay purchase
+FirstAffiliateEmailPermissionSource,The first Affialiate email preferences source a customer came through
+FirstAffiliateEmailPermissionSourceDate,The date the first time the email address had an affiliate source
+FirstStarbucksEmailPermissionSource,The first source system in which customer or service rep or vendor recorded a permission-related action takes place
+FirstStarbucksEmailPermissionSourceDate,The date of the first time a customer comes through a source system
+FiscalWeekBeginDate,"The first day of the fiscal week, every Monday"
+FiscalWeekEndDate,"The last day of the fiscal week, every Sunday"
+FiscalWeekMarketingOffersInMarket,The Fiscal Week identifying when customers current criteria will be used to receive an offer
+FiscalYearMarketingOffersInMarket,The Fiscal Year identifying when customers current criteria will be used to receive an offer
+GuestCheckOutInd,
+GuestEmailId,
+GuestEmailPermissionModifiedDate,
+GuestPermissionLastOptInInd,
+GuestPlatformLastUsed,
+GuestProfileCount,
+GuestProfileFirstAddedDate,
+GuestProfileLastAddedDate,
+IsCustomerGuestOrderInd,The customer came through Guest Order
+IsLoyaltyMemberInd,A flag that indicates whether a customer is a part of the loyalty program
+IsPartnerInd,An indicator to determine if the customer is a partner and has joined the loyalty program. Partners have to self identify by signing up for the loyalty program and indicating they are a partner.
+LanguagePreferenceLastModifiedEventDateTimeUTC,
+LanguagePreferencePlatformLastUsed,
+LanguagePreferenceValue,
+LastAffiliateEmailPermissionSource,The most recent Affialiate email source a customer came through
+LastAffiliateEmailPermissionSourceDate,The date the most recent time the email address had an affiliate source
+LastMobileDeviceActionEventDate,The date the customer most recently downloaded the app
+LastStarbucksEmailPermissionSource,The most recent source system in which customer or service rep or vendor recorded a permission-related action takes place
+LastStarbucksEmailPermissionSourceDate,The date of the most recent source system a customer came through
+LoyaltyMemberAutoReloadStatus,"Customers current auto-reload status, they will have a status if they ever set up auto reloaded"
+LoyaltyMemberAutoReloadStatusDate,"The date the customer signed up for auto reload, re-activated, suspended or cancelled auto reload"
+LoyaltyMemberCreatedFiscalPeriod,The fiscal period of the year that the customer joined the loyalty program
+LoyaltyMemberCreatedFiscalQuarter,The fiscal quarter of the year that the customer joined the loyalty program
+LoyaltyMemberCreatedFiscalWeek,The fiscal week of the year that the customer joined the loyalty program
+LoyaltyMemberCreatedFiscalYear,The fiscal year that the customer joined the loyalty program
+LoyaltyMemberCurrentStarsAvailable,The number of stars a Loyalty Member currently has available to redeem
+LoyaltyMemberFirstStarAccrualDate,The first date a loyalty member accrued a star
+LoyaltyMemberFirstStarRedemptionDate,The first date a loyalty member redeemed a star
+LoyaltyMemberId,Loyalty Member Seibel Identifier
+LoyaltyMemberJoinedDate,The date a customer joined the loyalty program
+LoyaltyMemberLapsedDurationDays,"The number of days since a customer last redeemed or earned stars, members that have not earned a star duration is based on their loyalty member join date"
+LoyaltyMemberLastMobileStarRedemptionDate,The date a customer last used their mobile device to redeem stars
+LoyaltyMemberLastMOPStarRedepemptionDate,The date a customer last used their mobile order and pay to redeem stars
+LoyaltyMemberLastStarAccrualDate,The most recent date a Loyalty Member accrued stars
+LoyaltyMemberLastStarAccrualRedemptionDateLastFiscalWeek,The max date in the prior fiscal week that a star was accrued or redeemed. If no star is earned or redeemed in that prior fiscal week the field will be null.
+LoyaltyMemberLastStarEarnedRedeemedDate,The most recent date a Loyalty Member Last Redeemed or Earned stars
+LoyaltyMemberLastStarRedemptionDate,The date a customer last redeemed stars
+LoyaltyMemberLevelName,The name of the level a customer is currently at in the loyalty program
+LoyaltyMemberLevelUpdatedDate,The date that a customer last changes their loyalty program level
+LoyaltyMemberPersonalizedMarketingStatus,"Identifies a customers is active, new or lapsed based on tenure and stars earned"
+LoyaltyMemberQuarterlySegmentation2,"Identifies how customers are targeted for marketing based on active, new and lapsed as well as transactional behavior. Updated quarterly based on customers behavior."
+LoyaltyMemberStarEarnedRedeemedLast30DaysInd,Loyalty Member who has earned or Redeemed stars In Last 1-30 Days Indicator
+LoyaltyMemberStarEarnedRedeemedLast40DaysInd,Loyalty Member who has earned or Redeemed stars In Last 1-40 Days Indicator
+LoyaltyMemberStarEarnedRedeemedLast60DaysInd,Loyalty Member who has earned or Redeemed stars In Last 1-60 Days Indicator
+LoyaltyMemberStarEarnedRedeemedLast90DaysInd,Loyalty Member who has earned or Redeemed stars In Last 1-90 Days Indicator
+LoyaltyMemberStarsLifetimeToDateCount,The total number of stars a Loyalty Member has earned Lifetime To Date
+LoyaltyMemberTenureDays,The number of days a customer has been part of the loyalty program
+LoyaltyMemberWeeklySegmentation2,"Identifies how customers are targeted for marketing based on active, new and lapsed as well as transactional behavior. Updated weekly based on customers behavior."
+LoyaltyProgramName,The name of the loyalty program a customer is associated to
+LTVModelEffectiveDate,The date on which data has been refresh. Each week's snapshot can be fetched with help of this column. FYI: Job runs on weekly - every Monday.
+LTVPredicted12MonthAliveProbablility,"Prob_Alive_12M is the probability that a customer with history (frequency, recency, age) is currently alive."
+LTVPredicted12MonthNetProfit,Expected $$ profit ( pl not it's not a customer’s sales but the net profit Starbucks can expect from customer) in next 52 weeks
+LTVPredicted12MonthPerVisitProfit,Expected $$ profit per visit at customer level
+LTVPredicted12MonthWeeklyVisitFrequency,Expected number of customer visits at week level in next 52 weeks.  Example: If for customer A’s PRED_VISIT_12M is 34. It means that customer is expected to show up on 34 different weeks out of 52 weeks.
+LTVQuarterlyLifeTimeValueSegment,"Classification of customers with at least 90 days of loyalty membership into High, Medium, Low, or Pre-Lapsed based on their PRED_CLV_12M and PROB_ALIVE_12M percentiles"
+LTVSegmentValidQuarter,Segment - value is for a quarter. This column notes the Quarter that - this segment is valid during…
+MarketingTestControlPopulation,Identifying test and control audiences used for measurement
+MobileAppDownloadedInd,Identifies whether a customer has downloaded a version of the starbucks mobile app
+MobileAppId,Identifies the most recent version for the mobile app id that a customer has downloaded
+MobileAppName,
+MobileAppPlatformName,Identifies the most recent version for the mobile app platform that a customer has downloaded
+RegistrationSourceMarketingChannelName,The Source Marketing Channel Name from the first card that was registered to an account holder
+RegistrationSourcePlatformName,The Source Platform Name from the first card that was registered to an account holder
+RetailChannelAHCUnitsPurchasedLast180DaysCount,"Indicator which returns a 1 in cases where a customer has made 1 or more purchases of At Home Coffee products through the Retail channel in the past 180 days, else returns a 0"
+RetailChannelAHCUnitsPurchasedLast365DaysCount,"Indicator which returns a 1 in cases where a customer has made 1 or more purchases of At Home Coffee products through the Retail channel in the past 365 days, else returns a 0"
+RetailChannelAHCUnitsPurchasedLast90DaysCount,"Indicator which returns a 1 in cases where a customer has made 1 or more purchases of At Home Coffee products through the Retail channel in the past 90 days, else returns a 0"
+RetailChannelAHCValueFlag,"Describes customer engagement with At Home Coffee products through the Retail channel over the past 180 days, represented as a ""High, Medium, Low"" value. 5 or more units is considered High, 2 to 4 units is Medium, 1 unit is Low. Zero units in 180 days, but more than zero returns an X for Lapsed, or N for no units."
+RetailChannelAHCValueFlagNew,"Describes customer engagement with At Home Coffee products through the Retail channel over the past 180 days, represented as a ""High, Medium, Low"" value. Results can be; HA, HP, MA, MP, LA, LP, SA, SP, X, or N"
+RetailCPGAHCUnitsPurchasedLast365DaysCount,Retail and CPG Total At Home Coffee Units purchased by the customer over the past 365 Days
+RetailCPGAHCUnitsPurchasedLast90DaysCount,Retail and CPG Total At Home Coffee Units purchased by the customer over the past 90 Days
+SnapshotDate,SnapshotDate
+StarbucksEmailOptInInd,Permission selected by the customer for each of the commercial/marketing options for the channels
+StarbucksEmailPermissionDate,"Starbucks email permission date, date the new permission was associated"
+TransactionMemberId,Transaction Member User Identifier
+UrbanAirshipChannelId,The most recent mobile channel ID that corresponds to 'urban_airship_chnl_id'
+WeeklyExperimentLaneAssignmentDate,The date the weekly experiment lane was assigned to a customer.
+WeeklyExperimentLaneCreatedDate,The date the weekly experiment lane was created to understand the latency of the customer assignment to the lane.
+WeeklyExperimentLaneId,The unique identifier for a weekly experiement lane that serves as a subsegment within the test and control audiences that can be used for experimentation and measurement.
