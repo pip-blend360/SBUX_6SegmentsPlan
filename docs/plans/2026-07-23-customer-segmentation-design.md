@@ -21,7 +21,7 @@ This document specifies the design for a 6-segment customer classification syste
 **Key Design Principles:**
 - **Predictive**: Optimized to predict future 90-day value, not just describe past
 - **Simple**: Business-rules based, explainable to executives
-- **Seasonal-aware**: Train on 12+ months to avoid seasonal bias
+- **Recent data focus**: Train on last year only - business is changing rapidly
 - **Value-first hierarchy**: Value tier drives classification, lifecycle/behavior refines it
 - **Configurable**: All thresholds adjustable for calibration
 
@@ -49,7 +49,7 @@ Create a customer segmentation that:
 - ✅ Every customer assigned to exactly one segment
 - ✅ All Unengaged customers have 90+ days since last purchase
 - ✅ Segment assignments reconcile to input data (no missing customers)
-- ✅ Results are stable across seasons when trained on full year
+- ✅ Results are stable when trained on recent data (last year)
 - ✅ Decision tree achieves reasonable predictive accuracy (R² > 0.50)
 
 **Usability:**
@@ -113,7 +113,8 @@ Create a customer segmentation that:
 - **Alternative**: Use `CustomerFirstSVCSalesTransactionEverDate` or calculate from transactions
 
 **A5: Training Data Timeframe**
-- **Assumption**: 12 months of history (Jul 2025 - Jun 2026) provides adequate seasonal coverage
+- **Assumption**: Last year's data (approximately 12 months: Jul 2025 - Jun 2026) for training
+- **Rationale**: Business is changing rapidly; older data is less relevant
 - **Decision**: What specific as-of dates to use for training snapshots?
 - **Recommendation**: Monthly snapshots (12 snapshots across the year)
 
@@ -139,18 +140,26 @@ Create a customer segmentation that:
 **Transactions Table**: `edap_pub_customersales.customer_sales_transaction360_line_item`
 - Grain: One row per line item per transaction
 - Use: Calculate exact 90-day windows, product categories, channel usage
+- **Required Filters** (US MSR Loyalty Members only):
+  - `loyaltyProgramName = 'MSR_USA'`
+  - `IsLoyaltyMemberInd = 1`
+  - `VoidFlag = 'N'` (exclude voided transactions)
+  - `StoreCountryCode = 'US'`
+  - `AccountID IS NOT NULL`
+  - `CustomerTransactionInd = 1`
+- **Partition**: Filter by `BusinessDate` partition for performance
 
 ### Feature Calculation Strategy
 
 | Feature | Calculation Method | Data Source | Fields Used |
 |---------|-------------------|-------------|-------------|
 | **Recency** (days since last purchase) | `AsOfDate - MAX(TransactionDate)` within customer | Transactions preferred OR Customer360 | `BusinessDate` (Transactions) OR `CustomerLastAccruableSalesTransactionDate` (C360) |
-| **Frequency** (# transactions last 90 days) | `COUNT(DISTINCT TransactionID)` where `BusinessDate BETWEEN AsOfDate-90 AND AsOfDate` | Transactions OR approximate from C360 | `BusinessDate`, `TransactionID` OR approximate from 30d+56d fields |
-| **Monetary (AOV)** (avg order value last 90 days) | `SUM(FinalLineItemPriceAmount) / COUNT(DISTINCT TransactionID)` for 90-day window | Transactions preferred | `FinalLineItemPriceAmount`, `BusinessDate` |
-| **Product Diversity** (unique categories / transactions) | `COUNT(DISTINCT ProductCategory) / COUNT(DISTINCT TransactionID)` for freq > threshold | Transactions | Product category field (TBD - may need to derive from item descriptions) |
-| **Channel Diversity** (unique channels / transactions) | `COUNT(DISTINCT Channel) / COUNT(DISTINCT TransactionID)` for freq > threshold | Transactions | `CustomerOrderChannelName` |
+| **Frequency** (# transactions last 90 days) | `COUNT(DISTINCT SalesTransactionID)` where `BusinessDate BETWEEN AsOfDate-90 AND AsOfDate` | Transactions OR approximate from C360 | `BusinessDate`, `SalesTransactionID` OR approximate from 30d+56d fields |
+| **Monetary (AOV)** (avg order value last 90 days) | `SUM(NetDiscountedSalesRevenueAmount) / COUNT(DISTINCT SalesTransactionID)` for 90-day window | Transactions preferred | `NetDiscountedSalesRevenueAmount`, `BusinessDate` |
+| **Product Diversity** (unique categories / transactions) | `COUNT(DISTINCT ProductCategory) / COUNT(DISTINCT SalesTransactionID)` for freq > threshold | Transactions | Product category field (TBD - may need to derive from item descriptions) |
+| **Channel Diversity** (unique channels / transactions) | `COUNT(DISTINCT Channel) / COUNT(DISTINCT SalesTransactionID)` for freq > threshold | Transactions | `CustomerOrderChannelName` |
 | **Frequency Trend** (change weeks 1-8 vs 9-16) | `(Freq weeks 1-8) - (Freq weeks 9-16)` | Transactions OR use C360 8-week fields | Calculate from `BusinessDate` windows |
-| **Spend Trend** (change weeks 1-8 vs 9-16) | `(Spend weeks 1-8) - (Spend weeks 9-16)` | Transactions | Calculate from `FinalLineItemPriceAmount` and `BusinessDate` |
+| **Spend Trend** (change weeks 1-8 vs 9-16) | `(Spend weeks 1-8) - (Spend weeks 9-16)` | Transactions | Calculate from `NetDiscountedSalesRevenueAmount` and `BusinessDate` |
 | **Tenure** (days since first purchase) | `AsOfDate - MIN(FirstTransactionDate)` per customer | Customer360 preferred | `CustomerAccountCreateDate` or `CustomerFirstSVCSalesTransactionEverDate` |
 | **Has Prior History** (for reactivation detection) | `EXISTS(Transaction WHERE BusinessDate < AsOfDate-90)` | Transactions | `BusinessDate` |
 
@@ -167,11 +176,17 @@ Create a customer segmentation that:
 
 ### Data Quality Checks Required
 
-1. **Completeness**: Ensure `AccountID` exists in both tables for joins
-2. **Valid Dates**: Filter out transactions where `BusinessDate` is null or future-dated
-3. **Valid Transactions**: Exclude cancelled orders, $0 transactions (redemptions only)
-4. **Channel Values**: Validate `CustomerOrderChannelName` contains only expected values (Cafe, MOP, OTW)
-5. **Currency**: Convert to single currency if multi-currency present
+1. **Loyalty Program Scope**: Filter to MSR_USA loyalty members only (US market)
+   - `loyaltyProgramName = 'MSR_USA'`
+   - `IsLoyaltyMemberInd = 1`
+   - `StoreCountryCode = 'US'`
+2. **Valid Transactions**: Exclude voided and non-customer transactions
+   - `VoidFlag = 'N'`
+   - `CustomerTransactionInd = 1`
+3. **Completeness**: Ensure `AccountID` exists in both tables for joins
+4. **Valid Dates**: Filter out transactions where `BusinessDate` is null or future-dated
+5. **Valid Revenue**: Exclude $0 or negative revenue transactions
+6. **Channel Values**: Validate `CustomerOrderChannelName` contains only expected values (Cafe, MOP, OTW)
 
 ---
 
@@ -263,7 +278,7 @@ This differs from traditional clustering approaches by being:
 
 #### **Feature 2: Frequency**
 - **Definition**: Number of distinct transactions in last 90 days
-- **Calculation**: `COUNT(DISTINCT TransactionID WHERE BusinessDate BETWEEN AsOfDate-90 AND AsOfDate)`
+- **Calculation**: `COUNT(DISTINCT SalesTransactionID WHERE BusinessDate BETWEEN AsOfDate-90 AND AsOfDate)`
 - **Interpretation**: Higher frequency = more consistent customer = more valuable
 - **Data Source**: Transactions table
 - **Thresholds** (from decision tree):
@@ -272,16 +287,16 @@ This differs from traditional clustering approaches by being:
 
 #### **Feature 3: Monetary (Average Order Value - AOV)**
 - **Definition**: Average spend per transaction in last 90 days
-- **Calculation**: `SUM(FinalLineItemPriceAmount) / COUNT(DISTINCT TransactionID)` for 90-day window
+- **Calculation**: `SUM(NetDiscountedSalesRevenueAmount) / COUNT(DISTINCT SalesTransactionID)` for 90-day window
 - **Interpretation**: Higher AOV = higher value per visit
-- **Data Source**: `FinalLineItemPriceAmount` from Transactions
+- **Data Source**: `NetDiscountedSalesRevenueAmount` from Transactions
 - **Note**: Separates "how much per visit" from "how often they visit"
 - **Thresholds** (from decision tree):
   - `HIGH_AOV_THRESHOLD`: TBD from tree (e.g., >= $10.50)
 
 #### **Feature 4: Product Diversity Score**
 - **Definition**: Ratio of unique product categories to total transactions
-- **Calculation**: `COUNT(DISTINCT ProductCategory) / COUNT(DISTINCT TransactionID)` for customers with Frequency > 5
+- **Calculation**: `COUNT(DISTINCT ProductCategory) / COUNT(DISTINCT SalesTransactionID)` for customers with Frequency > 5
 - **Range**: 0.33 (always single category) to 1.0 (uses all 3 categories every visit)
 - **Categories**: Beverage, Food, Modifiers
 - **Interpretation**: Higher diversity = explores menu, not single-item buyer
@@ -291,7 +306,7 @@ This differs from traditional clustering approaches by being:
 
 #### **Feature 5: Channel Diversity Score**
 - **Definition**: Ratio of unique channels used to total transactions
-- **Calculation**: `COUNT(DISTINCT Channel) / COUNT(DISTINCT TransactionID)` for customers with Frequency > 5
+- **Calculation**: `COUNT(DISTINCT Channel) / COUNT(DISTINCT SalesTransactionID)` for customers with Frequency > 5
 - **Range**: 0.33 (single channel) to 1.0 (uses all channels equally)
 - **Channels**: MOP (Mobile Order & Pay), OTW (Out-The-Window/Drive-through), Cafe
 - **Interpretation**: Higher diversity = uses multiple interaction modes
@@ -305,8 +320,8 @@ This differs from traditional clustering approaches by being:
 - **Definition**: Change in transaction frequency between recent 8 weeks vs previous 8 weeks
 - **Calculation**:
   ```
-  Freq_Recent = COUNT(DISTINCT TransactionID WHERE BusinessDate BETWEEN AsOfDate-56 AND AsOfDate)
-  Freq_Prior = COUNT(DISTINCT TransactionID WHERE BusinessDate BETWEEN AsOfDate-112 AND AsOfDate-57)
+  Freq_Recent = COUNT(DISTINCT SalesTransactionID WHERE BusinessDate BETWEEN AsOfDate-56 AND AsOfDate)
+  Freq_Prior = COUNT(DISTINCT SalesTransactionID WHERE BusinessDate BETWEEN AsOfDate-112 AND AsOfDate-57)
   FrequencyTrend = Freq_Recent - Freq_Prior
   ```
 - **Interpretation**:
@@ -321,8 +336,8 @@ This differs from traditional clustering approaches by being:
 - **Definition**: Change in total spend between recent 8 weeks vs previous 8 weeks
 - **Calculation**:
   ```
-  Spend_Recent = SUM(FinalLineItemPriceAmount WHERE BusinessDate BETWEEN AsOfDate-56 AND AsOfDate)
-  Spend_Prior = SUM(FinalLineItemPriceAmount WHERE BusinessDate BETWEEN AsOfDate-112 AND AsOfDate-57)
+  Spend_Recent = SUM(NetDiscountedSalesRevenueAmount WHERE BusinessDate BETWEEN AsOfDate-56 AND AsOfDate)
+  Spend_Prior = SUM(NetDiscountedSalesRevenueAmount WHERE BusinessDate BETWEEN AsOfDate-112 AND AsOfDate-57)
   SpendTrend = Spend_Recent - Spend_Prior
   ```
 - **Interpretation**: Similar to Frequency Trend but for spend
@@ -553,7 +568,8 @@ DECLINING_SPEND_THRESHOLD = -20
 MIN_FREQ_FOR_DIVERSITY = 5
 
 # Training Parameters (if MODE = "TRAINING")
-TRAINING_START_DATE = "2025-07-01"
+# Use last year's data only - business changing rapidly
+TRAINING_START_DATE = "2025-07-01"  # Approximately 1 year back
 TRAINING_END_DATE = "2026-06-30"
 TRAINING_FREQUENCY = "monthly"  # Monthly snapshots
 TREE_MAX_DEPTH = 5
@@ -590,15 +606,22 @@ Load source tables and apply data quality filters
 **Cell 2.2 - Code: Load Transactions**
 ```python
 # Load transactions with quality filters
+# NOTE: Filter by BusinessDate partition first for performance
 transactions = spark.table(TRANSACTIONS_TABLE) \
     .filter(F.col("BusinessDate").isNotNull()) \
     .filter(F.col("BusinessDate") <= AS_OF_DATE) \
-    .filter(F.col("FinalLineItemPriceAmount") > 0) \
+    .filter(F.col("loyaltyProgramName") == "MSR_USA") \
+    .filter(F.col("IsLoyaltyMemberInd") == 1) \
+    .filter(F.col("VoidFlag") == "N") \
+    .filter(F.col("StoreCountryCode") == "US") \
     .filter(F.col("AccountID").isNotNull()) \
+    .filter(F.col("CustomerTransactionInd") == 1) \
+    .filter(F.col("NetDiscountedSalesRevenueAmount") > 0) \
     .select(
         "AccountID",
         "BusinessDate",
-        "FinalLineItemPriceAmount",
+        "SalesTransactionID",
+        "NetDiscountedSalesRevenueAmount",
         "CustomerOrderChannelName"
         # Add product category field when identified
     )
@@ -610,9 +633,9 @@ print(f"✓ Date range: {transactions.agg(F.min('BusinessDate')).collect()[0][0]
 **Cell 2.3 - Code: Aggregate to Transaction Level**
 ```python
 # Aggregate line items to transaction level
-transactions_agg = transactions.groupBy("AccountID", "BusinessDate", "CustomerOrderChannelName") \
+transactions_agg = transactions.groupBy("AccountID", "BusinessDate", "SalesTransactionID", "CustomerOrderChannelName") \
     .agg(
-        F.sum("FinalLineItemPriceAmount").alias("TransactionAmount"),
+        F.sum("NetDiscountedSalesRevenueAmount").alias("TransactionAmount"),
         F.countDistinct("ProductCategory").alias("UniqueCategories")  # When product category available
     )
 
@@ -625,7 +648,7 @@ print(f"✓ Aggregated to {transactions_agg.count():,} transactions")
 quality_checks = {
     "Null AccountIDs": transactions.filter(F.col("AccountID").isNull()).count(),
     "Null BusinessDates": transactions.filter(F.col("BusinessDate").isNull()).count(),
-    "Negative Amounts": transactions.filter(F.col("FinalLineItemPriceAmount") < 0).count(),
+    "Negative Amounts": transactions.filter(F.col("NetDiscountedSalesRevenueAmount") < 0).count(),
     "Future Dates": transactions.filter(F.col("BusinessDate") > AS_OF_DATE).count()
 }
 
@@ -775,6 +798,7 @@ Skip to Block 5 if using pre-configured thresholds.
 ```python
 if MODE == "TRAINING":
     # Generate monthly snapshots across training period
+    # Using last year's data only - business is changing rapidly
     training_data = []
 
     for month_offset in range(12):  # 12 monthly snapshots
