@@ -258,9 +258,10 @@ This differs from traditional clustering approaches by being:
 1. **Unengaged first**: Hard 90-day rule is non-negotiable
 2. **New/Reactivated second**: Lifecycle stage overrides current value tier (new high-spenders are still "new")
 3. **Declining third**: Identifies valuable customers at risk before they fall too far
-4. **Lapsing fourth**: Catches low-value customers on downward trend
+4. **Lapsing fourth**: Catches low-value customers on downward trend (includes single-transaction old customers)
 5. **Most Valuable fifth**: Positive identification of top tier
-6. **Stable last**: Default for active, non-exceptional customers
+6. **Stable sixth**: Active customers with consistent engagement (minimum 3 visits)
+7. **Lapsing (fallback)**: Remaining active customers with insufficient frequency to be "Stable"
 
 ---
 
@@ -386,8 +387,9 @@ MEDIUM_TIER_THRESHOLD = None  # TBD - distinguishes medium from low value
 DECLINING_FREQ_THRESHOLD = None  # TBD from tree, e.g., -2
 DECLINING_SPEND_THRESHOLD = None  # TBD from tree, e.g., -20
 
-# Diversity Minimum Frequency
+# Minimum Frequency Thresholds
 MIN_FREQ_FOR_DIVERSITY = 5  # Don't calculate diversity for very low frequency
+MIN_STABLE_FREQUENCY = 3  # Minimum visits to qualify as "Stable" (otherwise → Lapsing)
 ```
 
 ### Segment Assignment Pseudocode
@@ -441,8 +443,13 @@ def assign_segment(customer):
                           channel_div >= HIGH_DIV_THRESHOLD):
         return "Most Valuable"
 
-    # 6. STABLE (everyone else who's active)
-    return "Stable"
+    # 6. STABLE (active customers with sufficient frequency)
+    if frequency >= MIN_STABLE_FREQUENCY:
+        return "Stable"
+
+    # 7. LAPSING (low frequency, not new, minimal engagement)
+    # Catches single-transaction old customers and barely-engaged customers
+    return "Lapsing"
 ```
 
 ### Decision Tree Training Approach
@@ -566,6 +573,7 @@ MEDIUM_TIER_THRESHOLD = 8
 DECLINING_FREQ_THRESHOLD = -2
 DECLINING_SPEND_THRESHOLD = -20
 MIN_FREQ_FOR_DIVERSITY = 5
+MIN_STABLE_FREQUENCY = 3  # Minimum visits to qualify as "Stable"
 
 # Training Parameters (if MODE = "TRAINING")
 # Use last year's data only - business changing rapidly
@@ -902,8 +910,12 @@ def assign_segment_udf(recency, frequency, aov, product_div, channel_div,
     if is_high_value and is_high_engagement:
         return "Most Valuable"
 
-    # 6. STABLE (default)
-    return "Stable"
+    # 6. STABLE (sufficient frequency)
+    if frequency >= MIN_STABLE_FREQUENCY:
+        return "Stable"
+
+    # 7. LAPSING (fallback - low frequency, minimal engagement)
+    return "Lapsing"
 
 # Register UDF
 assign_segment = udf(assign_segment_udf, StringType())
@@ -1571,6 +1583,7 @@ Tree shows: "aov_90d <= 10.23" at depth 2
 - Consider whether imbalance reflects reality (not all customers are equal)
 - If necessary, redefine segment boundaries to force balance
 - FALLBACK: Combine similar small segments (e.g., Declining + Lapsing)
+- **Note**: If many single-transaction customers exist, "Lapsing" may be large (20-30%) - this is expected and indicates engagement challenge
 
 **Decision Trigger**: If any segment < 5% after 3 calibration iterations, consider segment combination
 
